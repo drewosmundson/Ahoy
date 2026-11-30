@@ -1,17 +1,28 @@
-import * as THREE from 'three';
+
+import * as THREE from "three";
+
+const CAMERA_CONFIG = {
+    fov: 75,
+    near: 0.1,
+    far: 1000,
+    aspectRatio: 16/9
+    position: [0, 5, 10]
+};
 
 export class CameraManager {
     constructor() {
-        this.threeCamera = new THREE.PerspectiveCamera(75, 16 / 9, 0.1, 1000);
-        this.threeCamera.position.set(0, 5, 10);
+        this.camera = new THREE.PerspectiveCamera(
+            CAMERA_CONFIG.fov,
+            CAMERA_CONFIG.aspectRatio,
+            CAMERA_CONFIG.near,
+            CAMERA_CONFIG.far
+        );
+
+        this.camera.position.set(...CAMERA_CONFIG.position);
     }
 
     resize(width, height) {
-        this.threeCamera.aspect = width / height;
-        this.threeCamera.updateProjectionMatrix();
+        this.camera.aspect = width / height;
+        this.camera.updateProjectionMatrix();
     }
-
-    get() { return this.threeCamera; }
-
-    dispose() {}
 }
