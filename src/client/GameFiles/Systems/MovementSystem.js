@@ -1,29 +1,56 @@
 
-
 export class MovementSystem {
     update(dt, worldData, events) {
         const changes = [];
 
-        for (const [entity, vel] of worldData.getEntitiesWithComponentData("Velocity")) {
-            if (!worldData.hasComponent(entity, "Position")) continue;
-            if (vel.x === 0 && vel.y === 0 && vel.z === 0 && !vel.yawRate) continue;
+        if (!Number.isFinite(dt)) {
+            throw new Error(`MovementSystem received invalid dt: ${dt}`);
+        }
 
-            const pos = worldData.getComponent(entity, "Position");
+        for (const [entity, velocity] of
+            worldData.getEntitiesWithComponentData("Velocity")) {
+
+            if (!worldData.hasComponent(entity, "Position")) continue;
+
+            const position = worldData.getComponent(entity, "Position");
+
+            const inputs = {
+                dt,
+                posX: position.x,
+                posY: position.y,
+                posZ: position.z,
+                posYaw: position.yaw,
+                velX: velocity.x,
+                velY: velocity.y,
+                velZ: velocity.z,
+                yawRate: velocity.yawRate ?? 0,
+            };
+
+            for (const [key, value] of Object.entries(inputs)) {
+                if (!Number.isFinite(value)) {
+                    throw new Error(
+                        `Invalid movement input for entity ${entity}: ${key}=${value}`
+                    );
+                }
+            }
+
+            const nextPosition = {
+                ...position,
+                x: position.x + velocity.x * dt,
+                y: position.y + velocity.y * dt,
+                z: position.z + velocity.z * dt,
+                yaw: position.yaw + (velocity.yawRate ?? 0) * dt,
+            };
 
             changes.push({
                 type: "updateEntityComponents",
                 entity,
                 components: {
-                    Position: {
-                        ...pos,
-                        x: pos.x + vel.x * dt,
-                        y: pos.y + vel.y * dt,
-                        z: pos.z + vel.z * dt,
-                        yaw: pos.yaw + (vel.yawRate ?? 0) * dt,
-                    },
+                    Position: nextPosition,
                 },
             });
         }
+
         return changes;
     }
 }

@@ -8,7 +8,6 @@ export class MouseInterface {
 
         document.addEventListener("pointermove", (e) => {
             if (!isLocked()) return;
-            console.log("EMIT", e.movementX, e.movementY);
             eventBus.emit("mouseMoved", { dx: e.movementX, dy: e.movementY });
         });
 

@@ -4,14 +4,11 @@
 
 
 export class Controlled {
-    static create(controlledBy) {
-
-        if (!controlledBy) {
-
+    static create({ speed = 10 } = {}) {
+        if (!Number.isFinite(speed) || speed < 0) {
+            throw new Error(`Invalid controlled speed: ${speed}`);
         }
 
-        return {
-            ControlledBy: controlledBy
-        };
+        return { speed };
     }
 }

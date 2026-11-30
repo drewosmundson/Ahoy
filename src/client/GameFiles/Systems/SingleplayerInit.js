@@ -14,20 +14,11 @@ export class SingleplayerInit {
                     pitch: 0.4,
                 }),
             },
-            {
+            {   
+                Boat:     components.Boat.create({}),
                 Position: components.Position.create({y: 40,}),
                 Velocity: components.Velocity.create({ x: 2 }),
                 Controlled: components.Controlled.create({ speed: 10 }),
-            },
-            {
-                Position: components.Position.create({y: 40,}),
-                Velocity: components.Velocity.create({ x: 4 }),
-                Controlled: components.Controlled.create({ speed: 5 }),
-            },
-            {
-                Position: components.Position.create({y: 40,}),
-                Velocity: components.Velocity.create({ x: 3}),
-                Controlled: components.Controlled.create({ speed: 5 }),
             },
         ]
     }
