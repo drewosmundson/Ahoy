@@ -10,17 +10,18 @@ const MAXIMUM_ALLOWED_FRAME_TIME = 0.25
 
 export class Engine {
     setup(Game, canvas, GraphicsContext, socket = null) {
-
         // ============ Components and Entity initalization =========
         //  Components are where they can be filtered by the system that require them. 
         //  WorldData is updated on each game tick by systems
         this.worldData = new WorldData(Game.Components);
         // ===========================================================
-
-        const simulationLocalBus   = new LocalEventBus(Game.events);             // Intra-process bus for events in the same process like mouse and keyboard
-        const simulationNetworkBus = new NetworkEventBus(socket, Game.events);   // Inter-process bus for events to and from the server
-        const frameLocalBus        = new LocalEventBus(Game.events);
         
+        const events = Object.values(Game.events);
+
+        const simulationLocalBus = new LocalEventBus(events);                   // Intra-process bus for events in the same process like mouse and keyboard
+        const simulationNetworkBus = new NetworkEventBus(socket, events);       // Inter-process bus for events to and from the server
+        const frameLocalBus = new LocalEventBus(events);
+
         // ============ Interfaces =================================
         //  keyboard, mouse, network, touch, gamepad, browser etc.
         this.simulationInterfaces = Game.SimulationInterfaces.map(Interface => new Interface(simulationLocalBus, canvas));
@@ -54,9 +55,6 @@ export class Engine {
         //  They do not manipulate world data. These are read only
         this.services = Game.Services.map(Service => new Service(this.graphics, this.worldData));
         // ===========================================================
-    
-
-        this.initalizationLog(Game, canvas, GraphicsContext, socket = null)
 
         // this.game = Game;
         // this.buses = [simulationLocalBus, simulationNetworkBus, frameLocalBus, syncLocalBus];
@@ -122,7 +120,7 @@ export class Engine {
         // ======== Graphics Context updates ========================== 
         // Update scene / camera / audio and other three objects if using this Three libray
         for (const service of this.services) {
-            service.update(this.worldData);
+            service.update?.(this.worldData);
         }
         // Render with the latest camera position and orientation.
         this.graphics.draw();
@@ -190,22 +188,28 @@ export class Engine {
         // this.renderManager?.dispose(); 
     }
 
-    initalizationLog(Game, socket) {
+    initalizationLog(Game, canvas, socket, GraphicsContext) {
         console.log(
-            "Components: ",            Game.Components,
+            "\n == == == == ==", 
+            "\nComponents: ",            Game.Components,
 
-            "Event: ",                 Game.Events,
+            "\nEvents: ",                Game.Events,
 
-            "Simulation Systems: ",    Game.SimulationSystems.map(s => s.name),
-            "Simulation Interfaces: ", Game.SimulationInterfaces.map(s => s.name),
+            "\nSimulation Systems: ",    Game.SimulationSystems.map(s => s.name),
+            "\nSimulation Interfaces: ", Game.SimulationInterfaces.map(s => s.name),
 
-            "Network Systems: ",       Game.NetworkInterfaces.map(s => s.name),
-            "Network Interfaces: ",    Game.NetworkSystems.map(s => s.name),
+            "\nNetwork Systems: ",       Game.NetworkInterfaces.map(s => s.name),
+            "\nNetwork Interfaces: ",    Game.NetworkSystems.map(s => s.name),
 
-            "Frame Systems: ",         Game.FrameInterfaces.map(s => s.name),
-            "Frame Interfaces: ",      Game.FrameSystems.map(s => s.name),
+            "\nFrame Systems: ",         Game.FrameInterfaces.map(s => s.name),
+            "\nFrame Interfaces: ",      Game.FrameSystems.map(s => s.name),
             
-            "socket:", socket
+            "\nsocket: ",                socket,
+
+            "\nCanvas: ",                canvas,
+
+            "\nGrapicsContex",           GraphicsContext,
+            "\n == == == == ==", 
         );
     }
 }

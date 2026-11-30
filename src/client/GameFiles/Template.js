@@ -42,7 +42,7 @@ export const Template = {
         Water
     },
 
-    Events: {
+    events: {
         KEY_DOWN:    "keyDown",
         KEY_UP:      "keyUp",
         MOUSE_MOVE:  "mouseMoved",

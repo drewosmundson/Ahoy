@@ -11,7 +11,7 @@ export class TerrainService {
 
     }
 
-    start(worldData) {
+    static start(worldData) {
         const entity = worldData.getFirstEntityWithComponent("Heightmap");
 
         if (entity === undefined) {
@@ -33,7 +33,7 @@ export class TerrainService {
         this.underMesh = this.createUnderMesh();
         this.scene.add(this.underMesh);
     }
-    update(worldData) {
+    static update(worldData) {
         
         // //datashape heightmapChanges {x, y, change}
 

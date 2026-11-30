@@ -16,7 +16,7 @@ export class MouseInterface {
 
         canvas.addEventListener("wheel", (e) => {
             e.preventDefault();
-            eventBus.emit("wheel", { delta: e.deltaY });
+            eventBus.emit("mouseWheel", { delta: e.deltaY });
         }, { passive: false });
     }
 }

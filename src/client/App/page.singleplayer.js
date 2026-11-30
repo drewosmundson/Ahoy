@@ -17,27 +17,17 @@ export function singleplayer({ dom, navigate, games, Engine, GraphicsContext}) {
         navigate.toScreen(dom.screens.singleplayer)
     }
 
-
-
     function startEngine(selectedGame) {
         const canvas = dom.canvas.game;
 
-        console.log("Canvas:", canvas);
-        console.log("Is canvas:", canvas instanceof HTMLCanvasElement);
-        console.log("Connected:", canvas?.isConnected);
-        console.log("Game:", selectedGame);
-
         engine?.destroy();
         engine = new Engine();
-
+        engine.initalizationLog(selectedGame, canvas, GraphicsContext)
         engine.setup(selectedGame, canvas, GraphicsContext);
         navigate.toScreen(dom.screens.game);
 
-
         engine.start()
     }
-
-
 
     return {
         initEventListeners,

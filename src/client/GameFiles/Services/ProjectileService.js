@@ -16,7 +16,7 @@ export class ProjectileService {
         
     }
 
-    update() {
+    static update() {
 
 
 
