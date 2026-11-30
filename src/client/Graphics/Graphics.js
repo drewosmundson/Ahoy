@@ -1,9 +1,9 @@
 
-
-
 import { SceneManager } from "./ThreeScene.js";
 import { CameraManager } from "./ThreeCamera.js";
 import { RenderManager } from "./ThreeRenderer.js";
+
+const ASPECT_RATIO = 16 / 9;
 
 export class GraphicsContext {
     constructor(canvas) {
@@ -12,38 +12,32 @@ export class GraphicsContext {
         this.renderManager = new RenderManager(canvas);
 
         window.addEventListener("resize", this.resize);
+        this.resize();
     }
 
     resize = () => {
-        const windowWidth = window.innerWidth;
-        const windowHeight = window.innerHeight;
+        const { innerWidth, innerHeight } = window;
 
-        let width = windowWidth;
-        let height = width * 0.5625; // (9 / 16)
+        let width = innerWidth;
+        let height = width / ASPECT_RATIO;
 
-        if (height > windowHeight) {
-            height = windowHeight;
-            width = height * 1.7777777777777777; // (16 / 9)
+        if (height > innerHeight) {
+            height = innerHeight;
+            width = height * ASPECT_RATIO;
         }
-
 
         this.cameraManager.resize(width, height);
         this.renderManager.resize(width, height);
-        
     };
-
-
 
     get scene() {
         return this.sceneManager.get();
     }
 
- 
     get camera() {
         return this.cameraManager.get();
     }
 
-    
     draw() {
         this.renderManager.draw(this.scene, this.camera);
     }
@@ -53,9 +47,10 @@ export class GraphicsContext {
     }
 
     dispose() {
+        window.removeEventListener("resize", this.resize);
+
         this.renderManager.dispose();
         this.cameraManager.dispose();
         this.sceneManager.dispose?.();
-        window.removeEventListener("resize", this.resize);
     }
 }
