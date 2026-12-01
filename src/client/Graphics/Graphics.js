@@ -31,11 +31,11 @@ export class GraphicsContext {
     };
 
     get scene() {
-        return this.sceneManager.get();
+        return this.sceneManager.scene
     }
 
     get camera() {
-        return this.cameraManager.get();
+        return this.cameraManager.camera
     }
 
     draw() {
