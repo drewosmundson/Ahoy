@@ -56,7 +56,7 @@ export class Heightmap {
 
 
 // NoiseGenerator.js - Utility for generating noise-based heightmaps with mountain barrier
-class NoiseGenerator {
+export class NoiseGenerator {
     constructor() {
         this.simplex = new SimplexNoise();
     }

@@ -27,6 +27,7 @@ import { ProjectileService } from './Services/ProjectileService.js';
 import { MusicService } from './Services/MusicService.js';
 import { SoundEffectService } from './Services/SoundEffectsService.js';
 import { LightingService } from './Services/LightingService.js';
+import { WaterService } from './Services/WaterService.js';
 
 
 export const Template = {
@@ -67,6 +68,7 @@ export const Template = {
         BoatService, 
         ProjectileService,
         TerrainService,
+        WaterService,
         
         // Lighting
         LightingService,

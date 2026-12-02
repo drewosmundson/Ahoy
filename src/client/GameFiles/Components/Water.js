@@ -1,25 +1,16 @@
 
-import { Heightmap }  from "./Heightmap.js"
+const DEFAULT_WATER_CONFIG = {
+    waterLevel: 10,
+    waveAmplitude: 0.1,
+    waveFrequency: 0.07,
+    waveTimeScale: 0.00015,
+};
 
 export class Water {
-    constructor() {
-        this.waterLevel = 10
-        this.waveVarience = 0.1
-    } 
-    
-    static create() {
-        if(!Heightmap.create) {
-            console.log("[water component] create() -heightmap not available")
-        } 
-        let waterHeightmap = this.getWaterHeightmap()
-        
+    static create(config = {}) {
         return {
-            heightmap: waterHeightmap,
-        } 
-    } 
-    static getWaterHeightmap() {
-        const varience = this.waveVarience
-        const height = this.waterlevel
-        return Heightmap.create({height, varience})
-    } 
-} 
+            ...DEFAULT_WATER_CONFIG,
+            ...config,
+        };
+    }
+}
