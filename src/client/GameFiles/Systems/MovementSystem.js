@@ -24,6 +24,8 @@ export class MovementSystem {
                 velY: velocity.y,
                 velZ: velocity.z,
                 yawRate: velocity.yawRate ?? 0,
+                pitchRate: velocity.pitchRate ?? 0,
+                rollRate: velocity.rollRate ?? 0,
             };
 
             for (const [key, value] of Object.entries(inputs)) {
@@ -40,6 +42,8 @@ export class MovementSystem {
                 y: position.y + velocity.y * dt,
                 z: position.z + velocity.z * dt,
                 yaw: position.yaw + (velocity.yawRate ?? 0) * dt,
+                pitch: position.pitch + (velocity.pitchRate ?? 0) * dt,
+                roll: position.roll + (velocity.rollRate ?? 0) * dt,
             };
 
             changes.push({

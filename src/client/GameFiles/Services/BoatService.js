@@ -32,6 +32,22 @@ export class BoatService {
             );
 
             boat.rotation.y = position.yaw ?? 0;
+
+            const cannon = worldData.getComponent(entityId, "Cannon");
+            if (cannon) {
+                const localYaw = cannon.aimYaw - (position.yaw ?? 0);
+                const direction = new THREE.Vector3(
+                    Math.sin(localYaw) * Math.cos(cannon.aimPitch),
+                    Math.sin(cannon.aimPitch),
+                    Math.cos(localYaw) * Math.cos(cannon.aimPitch)
+                );
+                for (const barrel of boat.userData.cannons) {
+                    barrel.quaternion.setFromUnitVectors(
+                        new THREE.Vector3(0, 1, 0),
+                        direction
+                    );
+                }
+            }
         }
 
         // Remove boats that no longer exist or have lost Position.
@@ -63,12 +79,13 @@ export class BoatService {
 
         const cannonGeometry = new THREE.CylinderGeometry(0.4, 0.4, 2, 8);
         const cannonMaterial = new THREE.MeshStandardMaterial({ color: 0x000420 });
+        boat.userData.cannons = [];
 
         for (const x of [1.5, -1.5]) {
             const cannon = new THREE.Mesh(cannonGeometry, cannonMaterial);
             cannon.position.set(x, 1, 0);
-            cannon.rotation.z = Math.PI / 2;
             boat.add(cannon);
+            boat.userData.cannons.push(cannon);
         }
 
         const mast = new THREE.Mesh(

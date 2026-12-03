@@ -1,5 +1,11 @@
 // Systems/PlayerInputSystem.js
 const TURN_RATE = 1.2;   // radians per second
+const MOVEMENT_ACTIONS = new Set([
+    "moveForward",
+    "moveBackward",
+    "moveLeft",
+    "moveRight",
+]);
 
 export class PlayerInputSystem {
     constructor() {
@@ -9,9 +15,11 @@ export class PlayerInputSystem {
     update(dt, worldData, events) {
         let dirty = false;
         for (const { action } of events.keyDown ?? []) {
+            if (!MOVEMENT_ACTIONS.has(action)) continue;
             if (!this.held.has(action)) { this.held.add(action); dirty = true; }
         }
         for (const { action } of events.keyUp ?? []) {
+            if (!MOVEMENT_ACTIONS.has(action)) continue;
             if (this.held.delete(action)) dirty = true;
         }
 
@@ -21,9 +29,14 @@ export class PlayerInputSystem {
 
         const thrust = (this.held.has("moveForward") ? 1 : 0) - (this.held.has("moveBackward") ? 1 : 0);
         const turn   = (this.held.has("moveLeft")    ? 1 : 0) - (this.held.has("moveRight")    ? 1 : 0);
+        const activeEntity = [...worldData.getEntitiesWithComponentData("CameraState")]
+            .map(([, camera]) => camera.targetEntity)
+            .at(0);
 
         const changes = [];
         for (const [entity, { speed }] of worldData.getEntitiesWithComponentData("Controlled")) {
+            if (activeEntity !== undefined && entity !== activeEntity) continue;
+            if (!worldData.hasComponent(entity, "Boat")) continue;
             const pos = worldData.getComponent(entity, "Position");
             if (!pos) continue;
 

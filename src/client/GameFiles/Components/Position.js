@@ -10,6 +10,7 @@ export class Position {
             z: initalLocation.z ?? 0,
             pitch: initalLocation.pitch ?? 0,
             yaw: initalLocation.yaw ?? 0,
+            roll: initalLocation.roll ?? 0,
         }
     }
 }

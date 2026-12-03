@@ -5,6 +5,8 @@ import { Controlled } from './Components/Controlled.js';
 import { CameraState } from "./Components/CameraState.js"
 import { Heightmap } from "./Components/Heightmap.js";
 import { Projectile } from './Components/Projectile.js';
+import { Cannon } from './Components/Cannon.js';
+import { Plane } from './Components/Plane.js';
 import { Boat } from './Components/Boat.js';
 import { Water } from './Components/Water.js';
 import { AudioSettings } from './Components/AudioSettings.js';
@@ -20,6 +22,9 @@ import { MovementSystem } from './Systems/MovementSystem.js';
 import { SingleplayerInit } from "./Systems/SingleplayerInit.js";
 import { CameraSystem } from './Systems/CameraSystem.js';
 import { AudioControlSystem } from './Systems/AudioControlSystem.js';
+import { CannonSystem } from './Systems/CannonSystem.js';
+import { PlaneFlightSystem } from './Systems/PlaneFlightSystem.js';
+import { VehicleSwitchSystem } from './Systems/VehicleSwitchSystem.js';
 
 
 import { BoatService } from './Services/BoatService.js';
@@ -30,6 +35,7 @@ import { MusicService } from './Services/MusicService.js';
 import { SoundEffectService } from './Services/SoundEffectsService.js';
 import { LightingService } from './Services/LightingService.js';
 import { WaterService } from './Services/WaterService.js';
+import { PlaneService } from './Services/PlaneService.js';
 
 
 export const Template = {
@@ -43,6 +49,8 @@ export const Template = {
         CameraState,
         Boat,
         Projectile,
+        Cannon,
+        Plane,
         Water,
         AudioSettings,
     },
@@ -59,7 +67,15 @@ export const Template = {
     FrameInterfaces: [MouseInterface],
 
 
-    SimulationSystems: [SingleplayerInit, PlayerInputSystem, MovementSystem, AudioControlSystem],
+    SimulationSystems: [
+        SingleplayerInit,
+        VehicleSwitchSystem,
+        PlayerInputSystem,
+        PlaneFlightSystem,
+        MovementSystem,
+        AudioControlSystem,
+        CannonSystem,
+    ],
     NetworkSystems: [],
     FrameSystems: [CameraSystem],
 
@@ -69,6 +85,7 @@ export const Template = {
     Services: [ 
         // Scene
         BoatService, 
+        PlaneService,
         ProjectileService,
         TerrainService,
         WaterService,

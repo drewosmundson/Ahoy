@@ -7,6 +7,7 @@ export class KeypressInterface {
             KeyD: "moveRight",
             Space: "moveUp",
             ShiftLeft: "moveDown",
+            ShiftRight: "moveDown",
             Equal: "audioMasterUp",
             Minus: "audioMasterDown",
             BracketRight: "audioMusicUp",
@@ -15,6 +16,8 @@ export class KeypressInterface {
             Comma: "audioSfxDown",
             KeyM: "audioToggleMute",
             KeyP: "audioTogglePause",
+            0: "fireCannon",
+            KeyV: "switchVehicle",
         };
 
         this.downActionHandler = (event) => {
