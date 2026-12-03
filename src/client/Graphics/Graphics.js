@@ -2,14 +2,20 @@
 import { SceneManager } from "./ThreeScene.js";
 import { CameraManager } from "./ThreeCamera.js";
 import { RenderManager } from "./ThreeRenderer.js";
+import * as THREE from "three";
 
 const ASPECT_RATIO = 16 / 9;
+
+
+// TODO MAKE AUDIO LISTENER ITS OWN CLASS
+
 
 export class GraphicsContext {
     constructor(canvas) {
         this.sceneManager = new SceneManager(canvas);
         this.cameraManager = new CameraManager(canvas);
         this.renderManager = new RenderManager(canvas);
+        this._audioListener = null;
 
         window.addEventListener("resize", this.resize);
         this.resize();
@@ -38,6 +44,14 @@ export class GraphicsContext {
         return this.cameraManager.camera
     }
 
+    getAudioListener() {
+        if (!this._audioListener) {
+            this._audioListener = new THREE.AudioListener();
+            this.camera.add(this._audioListener);
+        }
+        return this._audioListener;
+    }
+
     draw() {
         this.renderManager.draw(this.scene, this.camera);
     }
@@ -50,6 +64,15 @@ export class GraphicsContext {
         window.removeEventListener("resize", this.resize);
 
         this.renderManager.dispose();
+        if (this._audioListener) {
+            this.camera.remove(this._audioListener);
+            if (this._audioListener.context.state !== "closed") {
+                this._audioListener.context.close().catch(error => {
+                    console.error("Failed to close the audio context:", error);
+                });
+            }
+            this._audioListener = null;
+        }
         this.cameraManager.dispose();
         this.sceneManager.dispose?.();
     }

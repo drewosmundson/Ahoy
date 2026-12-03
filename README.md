@@ -11,6 +11,11 @@ $npm install --save three
 
 npm install --save-dev vite
 
+## Audio controls
+
+During gameplay, use `=` / `-` for master volume, `]` / `[` for music volume,
+`.` / `,` for sound effects volume, `M` to mute, and `P` to pause or resume audio.
+
 
 || 
 

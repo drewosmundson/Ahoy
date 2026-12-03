@@ -167,25 +167,29 @@ export class Engine {
 
 
     // temp stop pause resume methods
-    stop()   { 
-        this.graphics.stopAnimation();
+    stop()   {
+        this.graphics?.setAnimationLoop(null);
     }
-    pause()  { 
-        this.graphics.stopAnimation();
+    pause()  {
+        this.graphics?.setAnimationLoop(null);
     }
     resume() { 
         this.previousTime = null;
-        this.graphics.startAnimation(this.animationLoop);
+        this.graphics.setAnimationLoop(this.animationLoop);
     }
 
     destroy() {
-        // this.stop();
-        // this.services?.forEach(s => s.dispose?.());
-        // [this.simulationInterfaces, this.networkInterfaces, this.frameInterfaces, this.syncInterfaces]
-        //     .forEach(list => list?.forEach(i => i.dispose?.()));
-        // [this.simulationLocalEventBuffer, this.simulationNetworkEventBuffer, this.frameEventBuffer]
-        //     .forEach(b => b?.dispose());
-        // this.renderManager?.dispose(); 
+        this.stop();
+        this.services?.forEach(service => service.dispose?.());
+        [
+            this.simulationInterfaces,
+            this.networkInterfaces,
+            this.frameInterfaces,
+        ].forEach(interfaces => interfaces?.forEach(inputInterface => inputInterface.dispose?.()));
+        this.simulationLocalEventBuffer?.dispose();
+        this.simulationNetworkEventBuffer?.dispose();
+        this.frameEventBuffer?.dispose();
+        this.graphics?.dispose();
     }
 
     initalizationLog(Game, canvas, socket, GraphicsContext) {

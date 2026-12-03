@@ -7,22 +7,39 @@ export class KeypressInterface {
             KeyD: "moveRight",
             Space: "moveUp",
             ShiftLeft: "moveDown",
+            Equal: "audioMasterUp",
+            Minus: "audioMasterDown",
+            BracketRight: "audioMusicUp",
+            BracketLeft: "audioMusicDown",
+            Period: "audioSfxUp",
+            Comma: "audioSfxDown",
+            KeyM: "audioToggleMute",
+            KeyP: "audioTogglePause",
         };
 
-        const downActionHandler = (event) => {
+        this.downActionHandler = (event) => {
             const data = this.handleActionEvent(event);
             if (data) eventBus.emit("keyDown", data);
         };
         ["keydown", "mousedown"].forEach(type => {
-            document.addEventListener(type, downActionHandler);
+            document.addEventListener(type, this.downActionHandler);
         });
 
-        const upActionHandler = (event) => {
+        this.upActionHandler = (event) => {
             const data = this.handleActionEvent(event);
             if (data) eventBus.emit("keyUp", data);
         };
         ["keyup", "mouseup"].forEach(type => {
-            document.addEventListener(type, upActionHandler);
+            document.addEventListener(type, this.upActionHandler);
+        });
+    }
+
+    dispose() {
+        ["keydown", "mousedown"].forEach(type => {
+            document.removeEventListener(type, this.downActionHandler);
+        });
+        ["keyup", "mouseup"].forEach(type => {
+            document.removeEventListener(type, this.upActionHandler);
         });
     }
 

@@ -4,7 +4,8 @@ export class SingleplayerInit {
         this.entities = [
             { 
                 Heightmap: components.Heightmap.create({}),
-                Water: components.Water.create()
+                Water: components.Water.create(),
+                AudioSettings: components.AudioSettings.create(),
             },
             {
                 CameraState: components.CameraState.create({

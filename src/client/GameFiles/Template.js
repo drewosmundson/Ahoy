@@ -7,6 +7,7 @@ import { Heightmap } from "./Components/Heightmap.js";
 import { Projectile } from './Components/Projectile.js';
 import { Boat } from './Components/Boat.js';
 import { Water } from './Components/Water.js';
+import { AudioSettings } from './Components/AudioSettings.js';
 
 
 
@@ -18,6 +19,7 @@ import { PlayerInputSystem } from "./Systems/PlayerInputSystem.js";
 import { MovementSystem } from './Systems/MovementSystem.js';
 import { SingleplayerInit } from "./Systems/SingleplayerInit.js";
 import { CameraSystem } from './Systems/CameraSystem.js';
+import { AudioControlSystem } from './Systems/AudioControlSystem.js';
 
 
 import { BoatService } from './Services/BoatService.js';
@@ -41,7 +43,8 @@ export const Template = {
         CameraState,
         Boat,
         Projectile,
-        Water
+        Water,
+        AudioSettings,
     },
 
     events: {
@@ -56,7 +59,7 @@ export const Template = {
     FrameInterfaces: [MouseInterface],
 
 
-    SimulationSystems: [SingleplayerInit, PlayerInputSystem, MovementSystem],
+    SimulationSystems: [SingleplayerInit, PlayerInputSystem, MovementSystem, AudioControlSystem],
     NetworkSystems: [],
     FrameSystems: [CameraSystem],
 
