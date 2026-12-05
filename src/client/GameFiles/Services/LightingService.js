@@ -1,5 +1,7 @@
 import * as THREE from "three";
-import { AMBIENT_LIGHT_CONFIG, SUNLIGHT_CONFIG } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { AMBIENT_LIGHT_CONFIG, SUNLIGHT_CONFIG } = CONSTANTS;
 
 export class LightingService {
     constructor(graphicsContext) {

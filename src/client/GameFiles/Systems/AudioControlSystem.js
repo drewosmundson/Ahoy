@@ -1,4 +1,7 @@
-import { CONTROL_ACTIONS } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+import { EVENTS } from "../Events.js";
+
+const { CONTROL_ACTIONS } = CONSTANTS;
 
 export class AudioControlSystem {
     /**
@@ -9,7 +12,7 @@ export class AudioControlSystem {
      * @returns {Array<object>} ECS changes for audio settings.
      */
     update(dt, worldData, events) {
-        const actions = events.keyDown ?? [];
+        const actions = events[EVENTS.KEY_DOWN] ?? [];
         if (actions.length === 0) return [];
 
         const entity = worldData.getFirstEntityWithComponent("AudioSettings");

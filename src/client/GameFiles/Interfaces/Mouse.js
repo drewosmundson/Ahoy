@@ -1,3 +1,5 @@
+import { EVENTS } from "../Events.js";
+
 export class MouseInterface {
     /**
      * Registers pointer-lock, movement, and wheel handlers for the game canvas.
@@ -15,13 +17,13 @@ export class MouseInterface {
 
         this.pointerMoveHandler = (e) => {
             if (!isLocked()) return;
-            eventBus.emit("mouseMoved", { dx: e.movementX, dy: e.movementY });
+            eventBus.emit(EVENTS.MOUSE_MOVE, { dx: e.movementX, dy: e.movementY });
         };
 
         this.mouseMoveHandler = e => console.log("move, buttons =", e.buttons);
         this.wheelHandler = (e) => {
             e.preventDefault();
-            eventBus.emit("mouseWheel", { delta: e.deltaY });
+            eventBus.emit(EVENTS.MOUSE_WHEEL, { delta: e.deltaY });
         };
 
         canvas.addEventListener("click", this.clickHandler);

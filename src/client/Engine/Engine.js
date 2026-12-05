@@ -16,7 +16,7 @@ export class Engine {
         this.worldData = new WorldData(Game.Components);
         // ===========================================================
         
-        const events = Object.values(Game.events);
+        const events = Object.values(Game.Events);
 
         const simulationLocalBus = new LocalEventBus(events);                   // Intra-process bus for events in the same process like mouse and keyboard
         const simulationNetworkBus = new NetworkEventBus(socket, events);       // Inter-process bus for events to and from the server

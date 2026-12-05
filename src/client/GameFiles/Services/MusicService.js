@@ -5,7 +5,9 @@
 
 
 import * as THREE from "three";
-import { MUSIC_TRACKS } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { MUSIC_TRACKS } = CONSTANTS;
 
 export class MusicService {
     constructor(graphicsContext) {

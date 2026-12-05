@@ -1,4 +1,6 @@
-import { CAMERA_HEIGHT_OFFSET } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { CAMERA_HEIGHT_OFFSET } = CONSTANTS;
 
 export class CameraService {
     constructor(graphics) {

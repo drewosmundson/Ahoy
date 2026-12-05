@@ -1,4 +1,7 @@
-import { FLIGHT_ACTIONS } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+import { EVENTS } from "../Events.js";
+
+const { FLIGHT_ACTIONS } = CONSTANTS;
 
 /**
  * Restricts a value to an inclusive numeric range.
@@ -36,10 +39,10 @@ export class PlaneFlightSystem {
             throw new Error(`PlaneFlightSystem received invalid dt: ${dt}`);
         }
 
-        for (const { action } of events.keyDown ?? []) {
+        for (const { action } of events[EVENTS.KEY_DOWN] ?? []) {
             if (FLIGHT_ACTIONS.has(action)) this.held.add(action);
         }
-        for (const { action } of events.keyUp ?? []) {
+        for (const { action } of events[EVENTS.KEY_UP] ?? []) {
             this.held.delete(action);
         }
 

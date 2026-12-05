@@ -1,3 +1,5 @@
+import { EVENTS } from "../Events.js";
+
 export class VehicleSwitchSystem {
     /**
      * Switches the active camera target to the next controllable vehicle.
@@ -7,7 +9,7 @@ export class VehicleSwitchSystem {
      * @returns {Array<object>} ECS changes for the camera, or an empty array.
      */
     update(dt, worldData, events) {
-        if (!(events.keyDown ?? []).some(({ action }) => action === "switchVehicle")) {
+        if (!(events[EVENTS.KEY_DOWN] ?? []).some(({ action }) => action === "switchVehicle")) {
             return [];
         }
 

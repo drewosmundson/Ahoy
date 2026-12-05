@@ -1,5 +1,8 @@
 // Systems/PlayerInputSystem.js
-import { MOVEMENT_ACTIONS, TURN_RATE } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+import { EVENTS } from "../Events.js";
+
+const { MOVEMENT_ACTIONS, TURN_RATE } = CONSTANTS;
 
 export class PlayerInputSystem {
     constructor() {
@@ -15,11 +18,11 @@ export class PlayerInputSystem {
      */
     update(dt, worldData, events) {
         let dirty = false;
-        for (const { action } of events.keyDown ?? []) {
+        for (const { action } of events[EVENTS.KEY_DOWN] ?? []) {
             if (!MOVEMENT_ACTIONS.has(action)) continue;
             if (!this.held.has(action)) { this.held.add(action); dirty = true; }
         }
-        for (const { action } of events.keyUp ?? []) {
+        for (const { action } of events[EVENTS.KEY_UP] ?? []) {
             if (!MOVEMENT_ACTIONS.has(action)) continue;
             if (this.held.delete(action)) dirty = true;
         }

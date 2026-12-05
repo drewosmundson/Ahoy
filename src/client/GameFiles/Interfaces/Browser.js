@@ -1,5 +1,7 @@
 
 
+import { EVENTS } from "../Events.js";
+
 export class BrowserInterface {
     /**
      * Registers browser resize handling and emits the initial viewport size.

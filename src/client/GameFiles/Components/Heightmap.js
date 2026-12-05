@@ -1,4 +1,6 @@
-import { PRESET_VALUES } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { PRESET_VALUES } = CONSTANTS;
 
 // the intnedtion of this class is that all charectors get the same heightmap
 export class Heightmap {

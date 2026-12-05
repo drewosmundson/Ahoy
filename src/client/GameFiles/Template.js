@@ -37,9 +37,13 @@ import { SoundEffectService } from './Services/SoundEffectsService.js';
 import { LightingService } from './Services/LightingService.js';
 import { WaterService } from './Services/WaterService.js';
 import { PlaneService } from './Services/PlaneService.js';
-
+import { CONSTANTS } from './Constants.js';
+import { EVENTS } from './Events.js';
 
 export const Template = {
+    Constants: CONSTANTS,
+    Events: EVENTS,
+
     // === ECS ================
     // WorldData component names
     Components: {
@@ -55,14 +59,6 @@ export const Template = {
         Water,
         AudioSettings,
     },
-
-    events: {
-        KEY_DOWN:    "keyDown",
-        KEY_UP:      "keyUp",
-        MOUSE_MOVE:  "mouseMoved",
-        MOUSE_WHEEL: "mouseWheel",
-    },
-
     SimulationInterfaces: [KeypressInterface],
     NetworkInterfaces: [],
     FrameInterfaces: [MouseInterface],

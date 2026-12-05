@@ -1,5 +1,7 @@
 import * as THREE from "three";
-import { UP_AXIS } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { UP_AXIS } = CONSTANTS;
 
 export class CannonService {
     constructor(graphicsContext) {

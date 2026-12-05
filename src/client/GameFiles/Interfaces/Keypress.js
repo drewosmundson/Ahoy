@@ -1,3 +1,5 @@
+import { EVENTS } from "../Events.js";
+
 export class KeypressInterface {
     /**
      * Registers keyboard and mouse button listeners for configured game actions.
@@ -26,7 +28,7 @@ export class KeypressInterface {
 
         this.downActionHandler = (event) => {
             const data = this.handleActionEvent(event);
-            if (data) eventBus.emit("keyDown", data);
+            if (data) eventBus.emit(EVENTS.KEY_DOWN, data);
         };
         ["keydown", "mousedown"].forEach(type => {
             document.addEventListener(type, this.downActionHandler);
@@ -34,7 +36,7 @@ export class KeypressInterface {
 
         this.upActionHandler = (event) => {
             const data = this.handleActionEvent(event);
-            if (data) eventBus.emit("keyUp", data);
+            if (data) eventBus.emit(EVENTS.KEY_UP, data);
         };
         ["keyup", "mouseup"].forEach(type => {
             document.addEventListener(type, this.upActionHandler);

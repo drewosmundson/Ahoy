@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { NoiseGenerator } from "../Components/Heightmap.js";
-import { WATER_MATERIAL_CONFIG } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { WATER_MATERIAL_CONFIG } = CONSTANTS;
 
 export class WaterService {
     constructor(graphicsContext) {

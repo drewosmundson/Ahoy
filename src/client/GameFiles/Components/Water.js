@@ -1,4 +1,6 @@
-import { DEFAULT_WATER_CONFIG } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+
+const { DEFAULT_WATER_CONFIG } = CONSTANTS;
 
 export class Water {
     static create(config = {}) {

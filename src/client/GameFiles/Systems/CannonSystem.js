@@ -1,4 +1,7 @@
-import { ZERO_VELOCITY } from "../Constants.js";
+import { CONSTANTS } from "../Constants.js";
+import { EVENTS } from "../Events.js";
+
+const { ZERO_VELOCITY } = CONSTANTS;
 
 export class CannonSystem {
     constructor(components) {
@@ -48,7 +51,7 @@ export class CannonSystem {
             cameraByTarget.set(camera.targetEntity, { cameraEntity, camera });
         }
 
-        const fireRequested = (events.keyDown ?? []).some(({ action }) => action === "fireCannon");
+        const fireRequested = (events[EVENTS.KEY_DOWN] ?? []).some(({ action }) => action === "fireCannon");
         let fired = false;
 
         for (const [entity, cannon] of worldData.getEntitiesWithComponentData("Cannon")) {
