@@ -1,6 +1,5 @@
 import * as THREE from "three";
-
-const UP_AXIS = new THREE.Vector3(0, 1, 0);
+import { UP_AXIS } from "../Constants.js";
 
 export class CannonService {
     constructor(graphicsContext) {
@@ -14,6 +13,11 @@ export class CannonService {
         this.planeMaterial = new THREE.MeshStandardMaterial({ color: 0x20252B });
     }
 
+    /**
+     * Synchronizes cannon visuals with cannon entities and their owners.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     update(worldData) {
         const activeCannons = new Set();
 
@@ -39,6 +43,11 @@ export class CannonService {
         }
     }
 
+    /**
+     * Creates a cannon visual using the geometry for a boat or plane.
+     * @param {"Plane"|"Boat"} type - Vehicle type that owns the cannon.
+     * @returns {{ group: THREE.Group, barrels: Array<THREE.Mesh>, type: string }}
+     */
     createCannonVisual(type) {
         const group = new THREE.Group();
         const geometry = type === "Plane" ? this.planeGeometry : this.boatGeometry;
@@ -55,6 +64,13 @@ export class CannonService {
         return { group, barrels, type };
     }
 
+    /**
+     * Updates a cannon model's world transform and barrel aiming direction.
+     * @param {object} visual - Cannon group, barrels, and owner type.
+     * @param {object} position - Owner position and orientation.
+     * @param {object} cannon - Cannon spacing and aiming values.
+     * @returns {void}
+     */
     updateCannonVisual(visual, position, cannon) {
         const { group, barrels, type } = visual;
         group.position.set(position.x, position.y, position.z);
@@ -93,6 +109,10 @@ export class CannonService {
         this.cannons.delete(entity);
     }
 
+    /**
+     * Removes cannon visuals and releases shared geometry and materials.
+     * @returns {void}
+     */
     dispose() {
         for (const [entity, visual] of this.cannons) {
             this.removeCannonVisual(entity, visual);

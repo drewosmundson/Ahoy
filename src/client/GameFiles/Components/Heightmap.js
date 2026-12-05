@@ -1,33 +1,16 @@
-
-
-
-const PRESET_VALUES = {
-    scale: 0.015,
-    octaves: 4,
-    persistence: 0.5,
-    lacunarity: 2,
-    falloff: true,           // Keep island falloff for center
-    falloffStrength: 4,
-    falloffScale: 0.9,
-    inversefalloffStrength: 3,
-    inversefalloffScale: 0.8,
-    inverseFalloff: false,
-
-    mountainBarrier: true,
-    barrierWidth: 0.1,        // Width of barrier as fraction of map size (0.15 = 15%)
-    barrierHeight: 0.6,        // Height of barrier (0-1)
-    barrierFalloff: 0.5,       // How sharply barrier falls off inward
-    barrierNoise: true,        // Add noise to barrier for natural look
-    barrierNoiseScale: 0.04    // Scale of noise applied to barrier
-};
-
-
+import { PRESET_VALUES } from "../Constants.js";
 
 // the intnedtion of this class is that all charectors get the same heightmap
 export class Heightmap {
     static mapSize = 512;
     static heightMultiplier = 90;
 
+    /**
+     * Creates a terrain heightmap by combining generated noise layers.
+     * @param {Array<Array<number>>|null} [heightmap] - Existing heightmap to reuse.
+     * @param {number} [numberOfLayers=2] - Number of generated maps to combine.
+     * @returns {Array<Array<number>>} The supplied or generated heightmap.
+     */
     static create(heightmap = null, numberOfLayers = 2) {
         if (heightmap && heightmap.length) return heightmap;
 
@@ -39,6 +22,11 @@ export class Heightmap {
         return this.combineLayers(layers);
     }
 
+    /**
+     * Averages heightmap layers and scales the result to terrain height.
+     * @param {Array<Array<Array<number>>>} layers - Heightmaps with matching dimensions.
+     * @returns {Array<Array<number>>} The combined heightmap.
+     */
     static combineLayers(layers) {
         const size = layers[0].length;
         const combined = Array.from({ length: size }, () => new Array(size).fill(0));
@@ -64,7 +52,7 @@ export class NoiseGenerator {
     /**
      * Generate a heightmap using SimplexNoise
      * @param {number} size - Size of the heightmap (size x size)
-     * @param {Object} options - Generation options
+     * @param {object} config - Noise, falloff, and barrier generation settings.
      * @returns {Array<Array<number>>} 2D array of height values (0-1)
      */
     generateHeightmap(size, config) {
@@ -190,6 +178,12 @@ export class NoiseGenerator {
     }
 
 
+    /**
+     * Generates an edge falloff map to lower terrain toward the map boundary.
+     * @param {number} size - Width and height of the square map.
+     * @param {object} [options] - Falloff strength and scale settings.
+     * @returns {Array<Array<number>>} Falloff values for each map coordinate.
+     */
     generateFalloffMap(size, options = {}) {
         const falloffMap = Array(size).fill().map(() => Array(size).fill(0));
 
@@ -213,6 +207,12 @@ export class NoiseGenerator {
         return falloffMap;
     }
 
+    /**
+     * Generates an inverse edge falloff map using the configured curve.
+     * @param {number} size - Width and height of the square map.
+     * @param {object} [options] - Inverse falloff strength and scale settings.
+     * @returns {Array<Array<number>>} Inverse falloff values for each coordinate.
+     */
     generateInverseFalloffMap(size, options = {}) {
         const inverseFalloffMap = Array(size).fill().map(() => Array(size).fill(0));
 
@@ -236,6 +236,14 @@ export class NoiseGenerator {
         return inverseFalloffMap;
     }
 
+    /**
+     * Samples animated two-dimensional noise for a water surface position.
+     * @param {number} x - Horizontal surface coordinate.
+     * @param {number} z - Depth surface coordinate.
+     * @param {number} time - Elapsed animation time in milliseconds.
+     * @param {object} [options] - Wave frequency, time scale, and amplitude.
+     * @returns {number} Vertical wave displacement.
+     */
     generateWaveNoise(x, z, time, options = {}) {
         const defaults = {
             frequency: 0.07,
@@ -253,6 +261,13 @@ export class NoiseGenerator {
         return noiseValue * config.amplitude;
     }
 
+    /**
+     * Combines multiple simplex-noise octaves into one terrain sample.
+     * @param {number} x - First noise coordinate.
+     * @param {number} y - Second noise coordinate.
+     * @param {object} [options] - Scale, octave, persistence, and lacunarity settings.
+     * @returns {number} Combined normalized noise value.
+     */
     generateCombinedNoise(x, y, options = {}) {
         const defaults = {
             scale: 0.01,
@@ -284,6 +299,12 @@ export class NoiseGenerator {
         return value / maxValue;
     }
 
+    /**
+     * Adds randomized hill or mountain features to a copied heightmap.
+     * @param {Array<Array<number>>} heightmap - Source terrain heightmap.
+     * @param {object} [options] - Feature count, size, height, and blend settings.
+     * @returns {Array<Array<number>>} A new heightmap containing the features.
+     */
     addTerrainFeatures(heightmap, options = {}) {
         const size = heightmap.length;
         const defaults = {

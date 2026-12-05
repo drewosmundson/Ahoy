@@ -7,6 +7,11 @@ export class BoatService {
         this.meshes = new Map();
     }
 
+    /**
+     * Synchronizes boat meshes with the current boat entities and positions.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     update(worldData) {
         const activeBoats = new Set();
 
@@ -43,6 +48,10 @@ export class BoatService {
         }
     }
 
+    /**
+     * Creates the Three.js group used to render a boat.
+     * @returns {THREE.Group} The assembled boat model.
+     */
     createBoatModel() {
         const boat = new THREE.Group();
 
@@ -81,6 +90,11 @@ export class BoatService {
         return boat;
     }
 
+    /**
+     * Releases the geometry and materials owned by a boat model.
+     * @param {THREE.Object3D} boat - Boat model to dispose.
+     * @returns {void}
+     */
     disposeBoatModel(boat) {
         boat.traverse((object) => {
             if (object.isMesh) {
@@ -95,6 +109,10 @@ export class BoatService {
         });
     }
 
+    /**
+     * Removes all boat models and releases their Three.js resources.
+     * @returns {void}
+     */
     dispose() {
         for (const boat of this.meshes.values()) {
             this.graphicsContext.scene.remove(boat);

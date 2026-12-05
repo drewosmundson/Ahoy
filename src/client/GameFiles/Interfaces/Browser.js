@@ -1,6 +1,10 @@
 
 
 export class BrowserInterface {
+    /**
+     * Registers browser resize handling and emits the initial viewport size.
+     * @param {object} bus - Event bus for viewport resize events.
+     */
     constructor(bus) {
         this.bus = bus;
         this.handleResize = () => this.resize();
@@ -10,6 +14,10 @@ export class BrowserInterface {
         this.resize();
     }
 
+    /**
+     * Emits a 16:9 viewport size constrained by the current browser window.
+     * @returns {void}
+     */
     resize() {
         const windowWidth = window.innerWidth;
         const windowHeight = window.innerHeight;
@@ -28,6 +36,10 @@ export class BrowserInterface {
         });
     }
 
+    /**
+     * Removes the browser resize listener registered by this interface.
+     * @returns {void}
+     */
     dispose() {
         window.removeEventListener("resize", this.handleResize);
     }

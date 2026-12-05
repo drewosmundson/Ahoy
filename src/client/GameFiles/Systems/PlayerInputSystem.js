@@ -1,17 +1,18 @@
 // Systems/PlayerInputSystem.js
-const TURN_RATE = 1.2;   // radians per second
-const MOVEMENT_ACTIONS = new Set([
-    "moveForward",
-    "moveBackward",
-    "moveLeft",
-    "moveRight",
-]);
+import { MOVEMENT_ACTIONS, TURN_RATE } from "../Constants.js";
 
 export class PlayerInputSystem {
     constructor() {
         this.held = new Set();
     }
 
+    /**
+     * Converts held movement keys into velocity changes for the active boat.
+     * @param {number} dt - Elapsed simulation time in seconds (unused).
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Key presses and releases for this step.
+     * @returns {Array<object>} ECS changes for the controlled boat.
+     */
     update(dt, worldData, events) {
         let dirty = false;
         for (const { action } of events.keyDown ?? []) {

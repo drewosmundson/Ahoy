@@ -1,15 +1,5 @@
 import * as THREE from "three";
-
-const AMBIENT_LIGHT_CONFIG = {
-    color: 0xffffff,
-    intensity: 1.2,
-};
-
-const SUNLIGHT_CONFIG = {
-    color: 0xffffff,
-    intensity: 2,
-    position: [-50, 100, -50],
-};
+import { AMBIENT_LIGHT_CONFIG, SUNLIGHT_CONFIG } from "../Constants.js";
 
 export class LightingService {
     constructor(graphicsContext) {

@@ -1,11 +1,20 @@
-const FLIGHT_ACTIONS = new Set([
-    "moveLeft",
-    "moveRight",
-    "moveUp",
-    "moveDown",
-]);
+import { FLIGHT_ACTIONS } from "../Constants.js";
 
+/**
+ * Restricts a value to an inclusive numeric range.
+ * @param {number} value - Value to constrain.
+ * @param {number} min - Lower bound.
+ * @param {number} max - Upper bound.
+ * @returns {number} The constrained value.
+ */
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+/**
+ * Returns the shortest signed angular distance from one heading to another.
+ * @param {number} from - Starting heading in radians.
+ * @param {number} to - Target heading in radians.
+ * @returns {number} Signed angular difference in [-π, π).
+ */
 const angleDifference = (from, to) =>
     ((to - from + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 
@@ -14,6 +23,14 @@ export class PlaneFlightSystem {
         this.held = new Set();
     }
 
+    /**
+     * Updates piloted plane throttle, attitude, and velocity from held controls.
+     * @param {number} dt - Elapsed simulation time in seconds.
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Key presses and releases for this step.
+     * @returns {Array<object>} ECS changes for planes and their velocities.
+     * @throws {Error} If the time step is negative or not finite.
+     */
     update(dt, worldData, events) {
         if (!Number.isFinite(dt) || dt < 0) {
             throw new Error(`PlaneFlightSystem received invalid dt: ${dt}`);

@@ -1,11 +1,20 @@
-const LOOK_SENSITIVITY = 0.0025;
-const ZOOM_SENSITIVITY = 0.01;
-const MIN_DISTANCE     = 2;
-const MAX_DISTANCE     = 50;
-const MIN_PITCH        = -0.2;                 // slightly below horizon
-const MAX_PITCH        = Math.PI / 2 - 0.05;
+import {
+    LOOK_SENSITIVITY,
+    MAX_DISTANCE,
+    MAX_PITCH,
+    MIN_DISTANCE,
+    MIN_PITCH,
+    ZOOM_SENSITIVITY,
+} from "../Constants.js";
 
 export class CameraSystem {
+    /**
+     * Applies mouse look and wheel zoom input to each camera state.
+     * @param {number} dt - Elapsed simulation time in seconds (unused).
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Mouse movement and wheel events.
+     * @returns {Array<object>} ECS changes for camera states.
+     */
     update(dt, worldData, events) {
         let dYaw = 0, dPitch = 0, dZoom = 0;
 

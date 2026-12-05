@@ -1,4 +1,10 @@
 export class Plane {
+    /**
+     * Creates plane flight settings after validating throttle and flight limits.
+     * @param {object} [config] - Initial throttle, speed, and handling settings.
+     * @returns {object} The validated plane component.
+     * @throws {Error} If a plane setting is invalid.
+     */
     static create({
         throttle = 1,
         airspeed = 52,

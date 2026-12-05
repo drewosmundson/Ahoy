@@ -1,4 +1,9 @@
 export class MouseInterface {
+    /**
+     * Registers pointer-lock, movement, and wheel handlers for the game canvas.
+     * @param {object} eventBus - Event bus that receives mouse input.
+     * @param {HTMLCanvasElement} canvas - Canvas that acquires pointer lock.
+     */
     constructor(eventBus, canvas) {
         const isLocked = () => document.pointerLockElement === canvas;
 
@@ -26,6 +31,10 @@ export class MouseInterface {
 
     }
 
+    /**
+     * Removes pointer and wheel listeners registered by this interface.
+     * @returns {void}
+     */
     dispose() {
         this.canvas.removeEventListener("click", this.clickHandler);
         this.canvas.removeEventListener("wheel", this.wheelHandler);

@@ -1,14 +1,6 @@
 import * as THREE from "three";
 import { NoiseGenerator } from "../Components/Heightmap.js";
-
-const WATER_MATERIAL_CONFIG = {
-    color: 0x168aad,
-    roughness: 0.25,
-    metalness: 0.05,
-    transparent: true,
-    opacity: 0.82,
-    side: THREE.DoubleSide,
-};
+import { WATER_MATERIAL_CONFIG } from "../Constants.js";
 
 export class WaterService {
     constructor(graphicsContext) {
@@ -19,6 +11,12 @@ export class WaterService {
         this.waveConfig = null;
     }
 
+    /**
+     * Validates the water entity and creates its animated surface mesh.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     * @throws {Error} If the water entity, heightmap, or water settings are invalid.
+     */
     start(worldData) {
         const entity = worldData.getFirstEntityWithComponent("Water");
 
@@ -80,6 +78,11 @@ export class WaterService {
         this.updateWaveSurface(time - this.startedAt);
     }
 
+    /**
+     * Recalculates vertex heights and bounds for the animated water surface.
+     * @param {number} time - Elapsed animation time in milliseconds.
+     * @returns {void}
+     */
     updateWaveSurface(time) {
         const positions = this.mesh.geometry.attributes.position;
 
@@ -100,6 +103,10 @@ export class WaterService {
         this.mesh.geometry.computeBoundingSphere();
     }
 
+    /**
+     * Removes the water surface and releases its geometry and material.
+     * @returns {void}
+     */
     dispose() {
         if (!this.mesh) return;
 

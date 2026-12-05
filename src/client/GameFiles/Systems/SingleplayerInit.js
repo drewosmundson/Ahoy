@@ -1,5 +1,9 @@
 
 export class SingleplayerInit {
+    /**
+     * Creates the initial world entities from the component factories.
+     * @param {object} components - Component classes used to build the world.
+     */
     constructor(components) {
         this.entities = [
             { 
@@ -35,7 +39,11 @@ export class SingleplayerInit {
         ]
     }
 
-
+    /**
+     * Builds the initial single-player entities from the configured components.
+     * @param {object} lobbyData - Lobby details (unused in single-player mode).
+     * @returns {Array<object>} ECS changes that create the initial entities.
+     */
     start(lobbyData) {
         return this.entities.map(components => ({
             type: "newEntity",

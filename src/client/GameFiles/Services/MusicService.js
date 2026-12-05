@@ -5,14 +5,7 @@
 
 
 import * as THREE from "three";
-
-const MUSIC_TRACKS = [
-    {
-        name: "mainTheme",
-        path: "/client/GameFiles/Resources/Lost_Sheep_Compressed.mp3",
-        volumeScale: 0.1,
-    },
-];
+import { MUSIC_TRACKS } from "../Constants.js";
 
 export class MusicService {
     constructor(graphicsContext) {
@@ -27,6 +20,11 @@ export class MusicService {
         this.disposed = false;
     }
 
+    /**
+     * Initializes the audio listener, applies settings, and loads configured tracks.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     start(worldData) {
         this.listener = this.graphicsContext.getAudioListener();
         this.updateSettings(worldData);
@@ -39,6 +37,14 @@ export class MusicService {
         }
     }
 
+    /**
+     * Loads a looping background track and registers its playback state.
+     * @param {string} name - Unique name used to address the track.
+     * @param {string} path - URL of the audio resource.
+     * @param {number} [volumeScale=1] - Per-track volume multiplier.
+     * @returns {Promise<THREE.Audio>} Resolves when the track is ready to play.
+     * @throws {Error} If the service is unavailable or the name is already loaded.
+     */
     loadBackgroundMusic(name, path, volumeScale = 1) {
         if (!this.listener || this.disposed) {
             throw new Error("Music service has not started or has been disposed");
@@ -67,6 +73,13 @@ export class MusicService {
         return track.ready;
     }
 
+    /**
+     * Plays a loaded track, crossfading from any track currently playing.
+     * @param {string} name - Name of the loaded track to play.
+     * @param {number} [fadeTime=1] - Fade duration in seconds.
+     * @returns {Promise<void>} Resolves when the track is loaded and playback is set up.
+     * @throws {Error} If no track with the given name exists.
+     */
     playMusic(name, fadeTime = 1) {
         const track = this.backgroundMusic.get(name);
         if (!track) throw new Error(`Music not found: ${name}`);
@@ -96,6 +109,14 @@ export class MusicService {
         });
     }
 
+    /**
+     * Starts or immediately applies a track's volume transition.
+     * @param {object} track - Track state to transition.
+     * @param {number} target - Target fade multiplier.
+     * @param {number} duration - Transition duration in seconds.
+     * @param {number} [startedAt=performance.now()] - Transition start time in milliseconds.
+     * @returns {void}
+     */
     transition(track, target, duration, startedAt = performance.now()) {
         if (duration <= 0) {
             track.fade = target;
@@ -112,6 +133,11 @@ export class MusicService {
         };
     }
 
+    /**
+     * Advances active fades and synchronizes track volumes with current settings.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     update(worldData) {
         this.updateSettings(worldData);
         const now = performance.now();
@@ -131,6 +157,11 @@ export class MusicService {
         }
     }
 
+    /**
+     * Reads audio settings from the world and applies pause-state changes.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     updateSettings(worldData) {
         const entity = worldData.getFirstEntityWithComponent("AudioSettings");
         if (entity === undefined) return;
@@ -146,6 +177,11 @@ export class MusicService {
         }
     }
 
+    /**
+     * Sets a track's effective volume from global settings and fade state.
+     * @param {object} track - Track whose volume should be updated.
+     * @returns {void}
+     */
     applyVolume(track) {
         track.audio.setVolume(
             (this.muted ? 0 : this.masterVolume * this.musicVolume) *
@@ -154,12 +190,20 @@ export class MusicService {
         );
     }
 
+    /**
+     * Resumes the browser audio context if it is suspended.
+     * @returns {void}
+     */
     resumeAudioContext() {
         this.listener.context.resume().catch(error => {
             console.error("Failed to resume the audio context:", error);
         });
     }
 
+    /**
+     * Pauses all currently playing background tracks.
+     * @returns {void}
+     */
     pauseAll() {
         this.paused = true;
         for (const track of this.backgroundMusic.values()) {
@@ -170,6 +214,10 @@ export class MusicService {
         }
     }
 
+    /**
+     * Resumes tracks paused by this service and the audio context.
+     * @returns {void}
+     */
     resumeAll() {
         this.paused = false;
         this.resumeAudioContext();
@@ -181,6 +229,10 @@ export class MusicService {
         }
     }
 
+    /**
+     * Stops every track and clears the active fade and playback state.
+     * @returns {void}
+     */
     stopMusic() {
         for (const track of this.backgroundMusic.values()) {
             if (track.audio.isPlaying) track.audio.stop();
@@ -191,6 +243,10 @@ export class MusicService {
         this.currentMusic = null;
     }
 
+    /**
+     * Stops playback and releases the service's track references.
+     * @returns {void}
+     */
     dispose() {
         this.disposed = true;
         this.stopMusic();

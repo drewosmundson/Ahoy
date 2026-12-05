@@ -7,6 +7,11 @@ export class ProjectileService {
         this.meshes = new Map();
     }
 
+    /**
+     * Creates, positions, and removes projectile meshes to match the world.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     update(worldData) {
         const activeProjectiles = new Set();
 
@@ -36,6 +41,10 @@ export class ProjectileService {
         }
     }
 
+    /**
+     * Removes all projectile meshes and releases their geometry and materials.
+     * @returns {void}
+     */
     dispose() {
         for (const mesh of this.meshes.values()) {
             this.scene.remove(mesh);

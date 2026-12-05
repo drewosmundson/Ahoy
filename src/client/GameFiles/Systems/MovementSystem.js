@@ -1,5 +1,13 @@
 
 export class MovementSystem {
+    /**
+     * Advances positioned entities using their linear and angular velocities.
+     * @param {number} dt - Elapsed simulation time in seconds.
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Input events for this simulation step.
+     * @returns {Array<object>} ECS component changes to apply.
+     * @throws {Error} If the time step or movement inputs are not finite.
+     */
     update(dt, worldData, events) {
         const changes = [];
 

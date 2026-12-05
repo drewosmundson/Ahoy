@@ -12,6 +12,12 @@ export class TerrainService {
         this.underMesh = null;
     }
 
+    /**
+     * Loads and validates the world heightmap, then creates both terrain meshes.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     * @throws {Error} If no valid heightmap component is available.
+     */
     start(worldData) {
         const entity = worldData.getFirstEntityWithComponent("Heightmap");
 
@@ -47,6 +53,10 @@ export class TerrainService {
         // Terrain updates go here.
     }
 
+    /**
+     * Creates the base plane beneath the generated terrain.
+     * @returns {THREE.Mesh} The terrain underlay mesh.
+     */
     createUnderMesh() {
         const size = this.mapSize;
         const segmentCount = this.lowPoly
@@ -69,6 +79,10 @@ export class TerrainService {
         return new THREE.Mesh(geometry, material);
     }
 
+    /**
+     * Builds a mesh and maps heightmap samples onto its vertices.
+     * @returns {THREE.Mesh} The generated terrain mesh.
+     */
     createTerrainMesh() {
         const size = this.mapSize;
         const segmentCount = this.lowPoly
@@ -116,6 +130,10 @@ export class TerrainService {
         return new THREE.Mesh(geometry, material);
     }
 
+    /**
+     * Toggles terrain mesh detail and rebuilds the visible terrain.
+     * @returns {"Low Poly"|"Regular"} The selected terrain mode.
+     */
     toggleTerrainMode() {
         this.lowPoly = !this.lowPoly;
 
@@ -131,6 +149,12 @@ export class TerrainService {
         return this.lowPoly ? 'Low Poly' : 'Regular';
     }
 
+    /**
+     * Returns the heightmap sample at a world-space coordinate.
+     * @param {number} x - World-space horizontal coordinate.
+     * @param {number} z - World-space depth coordinate.
+     * @returns {number} Sampled terrain height, or 0 outside the map.
+     */
     getHeightAt(x, z) {
         const normalizedX = (x + this.mapSize / 2) / this.mapSize;
         const normalizedZ = (z + this.mapSize / 2) / this.mapSize;

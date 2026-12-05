@@ -1,10 +1,4 @@
-
-const DEFAULT_WATER_CONFIG = {
-    waterLevel: 10,
-    waveAmplitude: 0.1,
-    waveFrequency: 0.07,
-    waveTimeScale: 0.00015,
-};
+import { DEFAULT_WATER_CONFIG } from "../Constants.js";
 
 export class Water {
     static create(config = {}) {

@@ -6,6 +6,11 @@ export class PlaneService {
         this.planes = new Map();
     }
 
+    /**
+     * Synchronizes plane models with active plane entities and positions.
+     * @param {object} worldData - Current entity and component data.
+     * @returns {void}
+     */
     update(worldData) {
         const activePlanes = new Set();
 
@@ -34,6 +39,10 @@ export class PlaneService {
         }
     }
 
+    /**
+     * Builds a plane model and stores its propeller for animation.
+     * @returns {THREE.Group} The assembled plane model.
+     */
     createPlaneModel() {
         const plane = new THREE.Group();
         const planeMaterial = new THREE.MeshStandardMaterial({
@@ -101,6 +110,11 @@ export class PlaneService {
         return plane;
     }
 
+    /**
+     * Releases the geometry and unique materials owned by a plane model.
+     * @param {THREE.Object3D} plane - Plane model to dispose.
+     * @returns {void}
+     */
     disposePlaneModel(plane) {
         const materials = new Set();
         plane.traverse(object => {
@@ -115,6 +129,10 @@ export class PlaneService {
         materials.forEach(material => material.dispose());
     }
 
+    /**
+     * Removes all plane models and releases their Three.js resources.
+     * @returns {void}
+     */
     dispose() {
         for (const plane of this.planes.values()) {
             this.scene.remove(plane);

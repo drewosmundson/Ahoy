@@ -1,4 +1,11 @@
 export class VehicleSwitchSystem {
+    /**
+     * Switches the active camera target to the next controllable vehicle.
+     * @param {number} dt - Elapsed simulation time in seconds (unused).
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Input events for this simulation step.
+     * @returns {Array<object>} ECS changes for the camera, or an empty array.
+     */
     update(dt, worldData, events) {
         if (!(events.keyDown ?? []).some(({ action }) => action === "switchVehicle")) {
             return [];

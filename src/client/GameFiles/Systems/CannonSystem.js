@@ -1,10 +1,18 @@
-const ZERO_VELOCITY = { x: 0, y: 0, z: 0 };
+import { ZERO_VELOCITY } from "../Constants.js";
 
 export class CannonSystem {
     constructor(components) {
         this.components = components;
     }
 
+    /**
+     * Advances projectiles and fires eligible cannons in response to input.
+     * @param {number} dt - Elapsed simulation time in seconds.
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Input events for this simulation step.
+     * @returns {Array<object>} ECS changes for projectiles and cannons.
+     * @throws {Error} If the time step is negative or not finite.
+     */
     update(dt, worldData, events) {
         if (!Number.isFinite(dt) || dt < 0) {
             throw new Error(`CannonSystem received invalid dt: ${dt}`);

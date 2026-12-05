@@ -1,5 +1,11 @@
 
 export class Projectile {
+    /**
+     * Creates projectile data after validating its size, lifetime, and gravity.
+     * @param {object} [config] - Projectile properties and optional owner.
+     * @returns {object} The validated projectile component.
+     * @throws {Error} If a projectile property is invalid.
+     */
     static create({
         size = 0.35,
         remainingLifetime = 8,

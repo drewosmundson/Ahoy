@@ -1,14 +1,13 @@
-const VOLUME_STEP = 0.1;
-const CONTROL_ACTIONS = {
-    audioMasterUp: ["masterVolume", VOLUME_STEP],
-    audioMasterDown: ["masterVolume", -VOLUME_STEP],
-    audioMusicUp: ["musicVolume", VOLUME_STEP],
-    audioMusicDown: ["musicVolume", -VOLUME_STEP],
-    audioSfxUp: ["sfxVolume", VOLUME_STEP],
-    audioSfxDown: ["sfxVolume", -VOLUME_STEP],
-};
+import { CONTROL_ACTIONS } from "../Constants.js";
 
 export class AudioControlSystem {
+    /**
+     * Applies audio control key presses to the audio settings component.
+     * @param {number} dt - Elapsed simulation time in seconds (unused).
+     * @param {object} worldData - Current entity and component data.
+     * @param {object} events - Input events for this simulation step.
+     * @returns {Array<object>} ECS changes for audio settings.
+     */
     update(dt, worldData, events) {
         const actions = events.keyDown ?? [];
         if (actions.length === 0) return [];

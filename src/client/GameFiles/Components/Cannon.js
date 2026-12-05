@@ -1,4 +1,10 @@
 export class Cannon {
+    /**
+     * Creates cannon settings after validating projectile and barrel values.
+     * @param {object} [config] - Projectile, reload, barrel, and aiming settings.
+     * @returns {object} The validated cannon component.
+     * @throws {Error} If a cannon setting is invalid.
+     */
     static create({
         projectileSpeed = 45,
         projectileGravity = 9.8,
