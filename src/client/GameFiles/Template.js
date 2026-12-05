@@ -28,6 +28,7 @@ import { VehicleSwitchSystem } from './Systems/VehicleSwitchSystem.js';
 
 
 import { BoatService } from './Services/BoatService.js';
+import { CannonService } from './Services/CannonService.js';
 import { TerrainService } from "./Services/TerrainService.js";
 import { CameraService } from './Services/CameraService.js';
 import { ProjectileService } from './Services/ProjectileService.js';
@@ -86,6 +87,7 @@ export const Template = {
         // Scene
         BoatService, 
         PlaneService,
+        CannonService,
         ProjectileService,
         TerrainService,
         WaterService,

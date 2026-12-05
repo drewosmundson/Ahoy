@@ -1,7 +1,5 @@
 import * as THREE from "three";
 
-const UP_AXIS = new THREE.Vector3(0, 1, 0);
-
 export class PlaneService {
     constructor(graphicsContext) {
         this.scene = graphicsContext.scene;
@@ -22,28 +20,10 @@ export class PlaneService {
                 this.scene.add(plane);
                 this.planes.set(entity, plane);
             }
-
             plane.position.set(position.x, position.y, position.z);
             plane.rotation.order = "YXZ";
             plane.rotation.set(-position.pitch, position.yaw, position.roll, "YXZ");
             plane.userData.propeller.rotation.z += 0.25 + planeData.throttle * 0.6;
-
-            const cannon = worldData.getComponent(entity, "Cannon");
-            if (cannon) {
-                plane.updateMatrixWorld(true);
-                const direction = new THREE.Vector3(
-                    Math.sin(cannon.aimYaw) * Math.cos(cannon.aimPitch),
-                    Math.sin(cannon.aimPitch),
-                    Math.cos(cannon.aimYaw) * Math.cos(cannon.aimPitch)
-                );
-                const inverseWorldRotation = plane
-                    .getWorldQuaternion(new THREE.Quaternion())
-                    .invert();
-                direction.applyQuaternion(inverseWorldRotation);
-                for (const barrel of plane.userData.cannons) {
-                    barrel.quaternion.setFromUnitVectors(UP_AXIS, direction);
-                }
-            }
         }
 
         for (const [entity, plane] of this.planes) {
@@ -105,16 +85,6 @@ export class PlaneService {
         canopy.scale.set(0.8, 0.75, 1.25);
         canopy.position.set(0, 0.38, 0.35);
         plane.add(canopy);
-
-        const cannonGeometry = new THREE.CylinderGeometry(0.08, 0.1, 1.6, 8);
-        const cannonMaterial = new THREE.MeshStandardMaterial({ color: 0x20252B });
-        plane.userData.cannons = [];
-        for (const x of [-1.5, 1.5]) {
-            const cannon = new THREE.Mesh(cannonGeometry, cannonMaterial);
-            cannon.position.set(x, 0.02, 0.7);
-            plane.add(cannon);
-            plane.userData.cannons.push(cannon);
-        }
 
         const propeller = new THREE.Group();
         propeller.position.z = 2.05;
