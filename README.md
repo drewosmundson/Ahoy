@@ -22,6 +22,13 @@ During gameplay, use `=` / `-` for master volume, `]` / `[` for music volume,
 
 $node server.js 
 
+## Multiplayer lobbies
+
+The server owns in-memory lobbies. Players can create, join by six-character code,
+leave, and start a match as host; waiting lobbies hold up to eight players.
+Disconnects remove players and promote a new host when needed. Running matches use
+one shared 60 Hz headless boat simulation scheduler; lobbies and matches are lost
+when the server restarts. Client input transport and state replication are not connected yet.
 
 All gameplay comes from these injected components, systems, and resources from the games import.
 The overall goal of this archetecture was strict adhearence to the DRY principal as well as creating a framework that would trivialize modifications and extendtions.

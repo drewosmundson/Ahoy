@@ -1,5 +1,6 @@
 // Systems/PlayerInputSystem.js
-const TURN_RATE = 1.2;   // radians per second
+import { createBoatControlChange } from "./BoatControlSystem.js";
+
 const MOVEMENT_ACTIONS = new Set([
     "moveForward",
     "moveBackward",
@@ -27,32 +28,15 @@ export class PlayerInputSystem {
         // recomputed every tick while any key is held (plus once on release to stop).
         if (!dirty && this.held.size === 0) return [];
 
-        const thrust = (this.held.has("moveForward") ? 1 : 0) - (this.held.has("moveBackward") ? 1 : 0);
-        const turn   = (this.held.has("moveLeft")    ? 1 : 0) - (this.held.has("moveRight")    ? 1 : 0);
         const activeEntity = [...worldData.getEntitiesWithComponentData("CameraState")]
             .map(([, camera]) => camera.targetEntity)
             .at(0);
 
         const changes = [];
-        for (const [entity, { speed }] of worldData.getEntitiesWithComponentData("Controlled")) {
+        for (const [entity] of worldData.getEntitiesWithComponentData("Controlled")) {
             if (activeEntity !== undefined && entity !== activeEntity) continue;
-            if (!worldData.hasComponent(entity, "Boat")) continue;
-            const pos = worldData.getComponent(entity, "Position");
-            if (!pos) continue;
-
-            const s = thrust * speed;
-            changes.push({
-                type: "updateEntityComponents",
-                entity,
-                components: {
-                    Velocity: {
-                        x: Math.sin(pos.yaw) * s,
-                        y: 0,
-                        z: Math.cos(pos.yaw) * s,
-                        yawRate: turn * TURN_RATE,
-                    },
-                },
-            });
+            const change = createBoatControlChange(worldData, entity, this.held);
+            if (change) changes.push(change);
         }
         return changes;
     }

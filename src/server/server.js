@@ -1,114 +1,38 @@
-// ---- Imports ----
-import express from 'express';
-import http from 'http';
-import { Server } from 'socket.io';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import express from "express";
+import http from "node:http";
+import { Server } from "socket.io";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { LobbyManager } from "./LobbyManager.js";
 
 const PORT = process.env.PORT || 3000;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const app = express();
-const server = http.createServer(app);
-const io = new Server(server);
+export function createServer() {
+    const app = express();
+    const server = http.createServer(app);
+    const io = new Server(server);
+    const lobbyManager = new LobbyManager(io);
 
-// Implement once domain aquired
-// const io = new Server(server, {cors: { origin: ['https://ahoy.io'] }});
+    app.use(express.static(path.join(__dirname, "../../public")));
+    app.use("/client", express.static(path.join(__dirname, "../client")));
+    app.use("/shared", express.static(path.join(__dirname, "../shared")));
 
-server.on('error', (err) => {
-    console.error('HTTP SERVER ERROR');
-    console.error(err);
-    process.exit(1);
-});
+    io.on("connection", socket => {
+        lobbyManager.attach(socket);
+    });
 
-// Start server
-server.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+    return { app, server, io, lobbyManager };
+}
 
-// Serve static files
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-app.use(express.static(path.join(__dirname, '../../public')));
-app.use('/client', express.static(path.join(__dirname, '../client')));
-app.use('/shared', express.static(path.join(__dirname, '../shared')));
+const isMain = process.argv[1] &&
+    path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-io.on('connection', (socket) => {
-    console.log('Client connected:', socket.id);
-    socket.on('disconnect', () => console.log('Client left:', socket.id));
-});
-
-// // ---- Imports ----
-// import express from 'express';
-// import http from 'http';
-// import { Server } from 'socket.io';
-// import path from 'path';
-// import { fileURLToPath } from 'url';
-// import { LobbyManager } from './server_managers/LobbyManager.js';
-// import { GameManager } from './server_managers/GameManager.js';
-
-
-// // ---- process-level safety nets ----
-// process.on('uncaughtException', (err) => {
-//   console.error('UNCAUGHT EXCEPTION');
-//   console.error(err);
-//   process.exit(1);
-// });
-
-// process.on('unhandledRejection', (reason, promise) => {
-//   console.error('UNHANDLED PROMISE REJECTION');
-//   console.error(reason);
-// });
-
-// // ---- Wrap startup in bootstrap function for error logging ----
-// function bootstrap() {
-//   const PORT = process.env.PORT || 3000;
-
-//   const app = express();
-//   const server = http.createServer(app);
-//   const io = new Server(server);
-
-//   // const io = new Server(server, {
-//   // cors: { origin: ['https://ahoy.com'] }});
-//   server.on('error', (err) => {
-//     console.error('HTTP SERVER ERROR');
-//     console.error(err);
-//     process.exit(1);
-//   });
-
-//   // Start server
-//   server.listen(PORT, () => {
-//     console.log(`Server running on port ${PORT}`);
-//   });
-
-//   // Serve static files
-//   const __filename = fileURLToPath(import.meta.url);
-//   const __dirname = path.dirname(__filename);
-//   app.use(express.static(path.join(__dirname, 'public')));
-
-//   // Initialize managers
-//   const lobbyManager = new LobbyManager(io);
-//   const gameManager = new GameManager(io);
-
-//   io.on("connection", (socket) => {
-//     console.log(`Player connected: ${socket.id}`);
-
-//     // Initialize handlers for this socket
-//     lobbyManager.initializeSockets(socket);
-//     gameManager.handleConnection(socket);
-
-//     socket.on("disconnect", () => {
-//       console.log(`Player disconnected: ${socket.id}`);
-//       lobbyManager.handleDisconnection(socket);
-//       gameManager.handleDisconnection(socket);
-//     });
-//   });
-// }
-
-// // ---- Start server ----
-// try {
-//   bootstrap();
-// } catch (err) {
-//   console.error('FAILED TO BOOTSTRAP SERVER');
-//   console.error(err);
-//   process.exit(1);
-// }
+if (isMain) {
+    const { server } = createServer();
+    server.on("error", err => {
+        console.error("HTTP SERVER ERROR", err);
+        process.exit(1);
+    });
+    server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}

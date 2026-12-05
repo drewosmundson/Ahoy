@@ -44,10 +44,11 @@ export class WorldData {
 
 
     apply(changes) {
+        const createdEntities = [];
         for (const change of changes) {
             switch (change.type) {
                 case 'newEntity':
-                    this.#spawn(change.components);
+                    createdEntities.push(this.#spawn(change.components));
                     break;
 
                 case 'addComponentToEntity':
@@ -70,6 +71,7 @@ export class WorldData {
                     throw new Error(`Unknown change type: ${change.type}`);
             }
         }
+        return createdEntities;
     }
 
     /**

@@ -1,8 +1,10 @@
 const ZERO_VELOCITY = { x: 0, y: 0, z: 0 };
+const MAX_PROJECTILES = 100;
 
 export class CannonSystem {
-    constructor(components) {
+    constructor(components, { useCamera = true } = {}) {
         this.components = components;
+        this.useCamera = useCamera;
     }
 
     update(dt, worldData, events) {
@@ -11,7 +13,9 @@ export class CannonSystem {
         }
 
         const changes = [];
+        let projectileCount = 0;
         for (const [entity, projectile] of worldData.getEntitiesWithComponentData("Projectile")) {
+            projectileCount += 1;
             const remainingLifetime = projectile.remainingLifetime - dt;
             if (remainingLifetime <= 0) {
                 changes.push({ type: "destroyEntity", entity });
@@ -36,8 +40,10 @@ export class CannonSystem {
         }
 
         const cameraByTarget = new Map();
-        for (const [cameraEntity, camera] of worldData.getEntitiesWithComponentData("CameraState")) {
-            cameraByTarget.set(camera.targetEntity, { cameraEntity, camera });
+        if (this.useCamera) {
+            for (const [cameraEntity, camera] of worldData.getEntitiesWithComponentData("CameraState")) {
+                cameraByTarget.set(camera.targetEntity, { cameraEntity, camera });
+            }
         }
 
         const fireRequested = (events.keyDown ?? []).some(({ action }) => action === "fireCannon");
@@ -49,12 +55,18 @@ export class CannonSystem {
 
             const cameraEntry = cameraByTarget.get(entity);
             const camera = cameraEntry?.camera;
-            const aimYaw = camera ? camera.yaw + Math.PI : cannon.aimYaw;
-            const aimPitch = camera ? -camera.pitch : cannon.aimPitch;
+            const playerControl = events.playerControls?.get(entity);
+            const aimYaw = playerControl?.aimYaw ??
+                (camera ? camera.yaw + Math.PI : cannon.aimYaw);
+            const aimPitch = playerControl?.aimPitch ??
+                (camera ? -camera.pitch : cannon.aimPitch);
             let cooldownRemaining = Math.max(0, cannon.cooldownRemaining - dt);
             let nextSide = cannon.nextSide;
+            const shouldFire = playerControl
+                ? playerControl.fire
+                : fireRequested && !fired && camera;
 
-            if (fireRequested && !fired && camera && cooldownRemaining === 0) {
+            if (shouldFire && cooldownRemaining === 0 && projectileCount < MAX_PROJECTILES) {
                 const direction = {
                     x: Math.sin(aimYaw) * Math.cos(aimPitch),
                     y: Math.sin(aimPitch),
@@ -90,7 +102,8 @@ export class CannonSystem {
                 });
                 cooldownRemaining = cannon.reloadTime;
                 nextSide *= -1;
-                fired = true;
+                projectileCount += 1;
+                if (!playerControl) fired = true;
             }
 
             changes.push({

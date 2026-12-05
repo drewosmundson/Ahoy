@@ -2,7 +2,7 @@
 
 
 export class Boat {
-    static create(data) { 
-        size: data.boatSize
+    static create({ boatSize = 1 } = {}) {
+        return { size: boatSize };
     }
 } 

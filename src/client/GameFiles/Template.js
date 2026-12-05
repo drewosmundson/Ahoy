@@ -8,6 +8,7 @@ import { Projectile } from './Components/Projectile.js';
 import { Cannon } from './Components/Cannon.js';
 import { Plane } from './Components/Plane.js';
 import { Boat } from './Components/Boat.js';
+import { Health } from './Components/Health.js';
 import { Water } from './Components/Water.js';
 import { AudioSettings } from './Components/AudioSettings.js';
 
@@ -49,6 +50,7 @@ export const Template = {
         Heightmap,
         CameraState,
         Boat,
+        Health,
         Projectile,
         Cannon,
         Plane,

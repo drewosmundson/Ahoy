@@ -18,6 +18,7 @@ export function createDom() {
         mainToSingleplayer:   mustGet("button-main-singleplayer"),
 
         mainToLobbyCreate:    mustGet("button-main-lobby-create"),
+        mainToLobbyJoin:      mustGet("button-main-lobby-join"),
         mainToMMO:            mustGet("button-main-mmo"),
 
         singleplayerStart:    mustGet("button-singleplayer-start"),
@@ -32,6 +33,7 @@ export function createDom() {
 
     const inputs = {
         hostName:   mustGet("input-host-name"),
+        participantName: mustGet("input-join-name"),
         lobbyCode:  mustGet("input-lobby-code"),
     };
 
