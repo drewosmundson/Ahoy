@@ -133,7 +133,6 @@ export class Engine {
         const changes = [];
         const timestamp = performance.now()
         
-        // Keyboard Input / ai brain / Collison
         const simulationEvents = this.simulationLocalEventBuffer.poll();
         for (const system of this.simulationSystems) {
             changes.push(...(system.update?.(dt, worldData, simulationEvents) ?? []));
