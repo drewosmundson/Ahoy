@@ -32,7 +32,45 @@ app.use(express.static(path.join(__dirname, '../../public')));
 app.use('/client', express.static(path.join(__dirname, '../client')));
 app.use('/shared', express.static(path.join(__dirname, '../shared')));
 
+const userManager = new userManager(io) 
+
+
+function validateSocket(socket){
+    if (activeSockets.get(socket)) {
+        return false;
+    }
+
+    // check not spamming
+    // if (){}
+    return true
+}
+
+
+
 io.on('connection', (socket) => {
+    if (!validateSocket(socket)) {
+        return
+    } 
+    userManager.newUser(socket)
+
     console.log('Client connected:', socket.id);
-    socket.on('disconnect', () => console.log('Client left:', socket.id));
 });
+
+
+
+
+
+function setUpSocketListeners(socket) {
+
+    socket.on('disconnect', () => console.log('Client left:', socket.id));
+
+    socket.on("CreateLobby", () => {
+        
+    })
+
+    //socket.on("",{})
+
+    //socket.on("",{})
+}
+
+
