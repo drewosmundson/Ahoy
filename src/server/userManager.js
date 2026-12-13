@@ -6,7 +6,7 @@ import { Participant } from "./Lobbies/Participant.js"
 import { MMO } from "./Lobbies/MMO"
 
 
-class UserManager {
+export class UserManager {
     constructor(io) {
         this.activeSockets = new Map()
     }
