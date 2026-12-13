@@ -23,7 +23,7 @@ import { Engine } from "./Engine/Engine.js";
 // Playable Games 
 import { GraphicsContext } from "./Graphics/Graphics.js";
 
-import { Template } from "./GameFiles/Template.js"
+import { Template } from "./GameClient/Template.js"
 
 const games  = {
     Template
