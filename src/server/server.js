@@ -34,14 +34,16 @@ app.use(express.static(path.join(__dirname, '../../public')));
 app.use('/client', express.static(path.join(__dirname, '../client')));
 app.use('/shared', express.static(path.join(__dirname, '../shared')));
 
+
+// Accept new users
 const userManager = new UserManager(io) 
 
 io.on('connection', (socket) => {
-    if (!validateSocket(socket)) {
-        return
-    } 
     userManager.newUser(socket)
-
     console.log('Client connected:', socket.id);
 });
+
+
+
+
 
