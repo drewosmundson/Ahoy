@@ -2,13 +2,36 @@
 
 
 export class Room {
-
     constructor() {
-
-        
+        this.host = null
+        this.players = [] 
     }
-
-
+    
+    newPlayer(newPlayerSocket) {
+        if (this.host == null) {
+            this.host = newPlayerSocket
+        }
+        this.players.push(newPlayerSocket)
+      
+    } 
+    
+    setNewHost(newHostSocket) {
+        this.host = newHostSocket
+    }
+    
+    
+    setRoomPassword(socket, newPassword){
+        if (password.length > 64) {
+            const reason = "password too long"
+            socket.emit("error", { reason })
+        }
+        this.password = newPassword
+    }
+    
+    startGame() {
+      this.players.foreach(
+      
+    } 
 }
 
 
