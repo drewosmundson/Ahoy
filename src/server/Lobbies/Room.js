@@ -1,5 +1,24 @@
 
 
+
+export class Room {
+
+    constructor() {
+
+        
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
 export class Lobby {
 
 
@@ -7,11 +26,10 @@ export class Lobby {
 }
 
 export class Lobby {
-    constructor ({id, hostId, heightmap, heightmapOverlay}) {
+    constructor ({id, hostId, heightmap}) {
       this.id = id;
       this.hostId = hostId,
       this.heightmap = heightmap;
-      this.heightmapOverlay = heightmapOverlay;
       
       this.players = new Map();
       this.gameStarted = false;
@@ -43,8 +61,6 @@ export class Lobby {
     lobby.startGame(socket.id);
     this.io.to(lobby.id).emit("gameStarted");
   }
-  
-  
   
     setTerrain(bySocketId, terrainData) {
       if (bySocketId !== this.hostId) {
