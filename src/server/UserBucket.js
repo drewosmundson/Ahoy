@@ -9,6 +9,9 @@ const SOCKET_STATE = {
     HOST:        "host",
 }
 
+
+
+
 const SOCKET_EVENTS = {
     DISCONNECT:   "disconnect",
     CREATE_LOBBY: "create-lobby",
@@ -57,13 +60,18 @@ export class UserBucket {
     }
 
 
-    setHostListeners() {
-
-
+    setHostListeners(socket) {
+        socket.on("createRoom", () => {
+            const host = socket.id
+            this.createRoom({ host })
+            socket.emit("roomCreatedAwaitingHeightmap")
+        });
+        
+    
     }
 
     setParticipantListeners() {
-
+        socket.on("
 
     }
 
@@ -71,7 +79,10 @@ export class UserBucket {
 
 
     }
-
-
-
+    
+    
+    
+    
+    
+    
 }
