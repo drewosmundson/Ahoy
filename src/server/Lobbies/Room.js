@@ -3,7 +3,7 @@
 
 export class Room {
     constructor() {
-        this.host = null
+        this.hostSocket = null
         this.players = [] 
     }
     
@@ -21,10 +21,22 @@ export class Room {
     
     
     setRoomPassword(socket, newPassword){
+        if (!socket.id = this.hostSocket.id){
+            const reason = "this client is not the host"
+            socket.emit("error", { reason })
+            return
+        }
         if (password.length > 64) {
             const reason = "password too long"
             socket.emit("error", { reason })
+            return
         }
+
+        if (!password.matches("[A-Za-z0-9]*")
+            const reason = "password too long"
+            socket.emit("error", { reason })
+            return
+        
         this.password = newPassword
     }
     
